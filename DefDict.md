@@ -40,9 +40,24 @@ d.ndarray((1,3))  -> reshaped ndarray
 # You can do like normal dict
 d['x'] -> 1
 
-# Keys
-d.list_keys()  -> ['x', 'y','z']
+# For keys
+d.list_keys()  -> ['x','y','z']
 
+# you can get certain values only:
+d.get('x')           -> {'x':1}
+d.get(['x','y'])     -> {'x': 1, 'y':2}
+d.get({'x':0,'y':0}) -> {'x': 1, 'y':2}  # ignore values in the original dictionary
+```
+
+You can filter and get: note, filter returns deepcopy of DefDict
+```python
+d.filter(['x','y']).list()    -> [1,2]
+d.filte(['x','y']).ndarray() -> ndarray([1,2]) 
+# or any operations you can do with DefDict
+```
+
+Other dict methods are implemented
+```python
 # you can use DefDict as if it is just a dictionary
 d.values()
 d.keys()
@@ -97,5 +112,24 @@ But this is more useful when DefDict is nested
 
 ## Nested DefDict
 You can nest DefDict, but you can easily get or set the values using prefixing and suffixing:
+```python
+DEF = {'pos': 1, 'vel':2, 'acc':3}
+d_j = DefDict({'j.0': DefDict(DEF), 'j.1': DefDict(DEF),'j.2': DefDict(DEF)}, prefixes=j, suffixes=DEF) # DEF is dict and only keys are used
+print(d_j)  -> {'j.0': {'pos': 1, 'vel':2, 'acc':3}, 'j.1': {'pos': 1, 'vel':2, 'acc':3},'j.2': {'pos': 1, 'vel':2, 'acc':3}}
+```
+This would be very informative, but very difficult to deal with. But using suffixing:
+```python
+d_j.pos()      -> {'j.0': 1, 'j.1': 1,'j.2': 1}
+d_j.j().pos()  -> {'0': 1, '1': 1,'2': 1}
+d_j.j(2).pos() -> {'2': 1}
+d_j.j(0)       -> {'j.0': {'pos': 1, 'vel':2, 'acc':3}}
+# You can use any method in DefDict in addition to suffixing
+d_j.j().vel().list() -> [2,2,2]
+```
 
+Of course, you can set values in the same way and original structure also get updated:
+```python
+d_j.pos().set([4,5,6]) -> {'j.0': 4, 'j.1': 5,'j.2': 6}
+print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
+```
 
