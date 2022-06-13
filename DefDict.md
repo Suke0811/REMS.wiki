@@ -129,7 +129,7 @@ d_j.j().vel().list() -> [2,2,2]
 
 Of course, you can set values in the same way and original structure also get updated:
 ```python
-d_j.pos().set([4,5,6]) -> {'j.0': 4, 'j.1': 5,'j.2': 6}
+d_j.j().pos().set([4,5,6]) -> {'0': 4, '1': 5,'2': 6}
 print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
 ```
 
