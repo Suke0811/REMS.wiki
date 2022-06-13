@@ -85,7 +85,7 @@ print(d_ID) -> {'ID.11': 1, 'ID.12': 2,'ID.13': 3}    # Motor ID 11, 12,  13
 ```
 But this is difficult to use because you always need to create a key. This is why DefDict has prefixing:
 ```python
-d_j = DefDict({'j.0': 1, 'j.1': 2,'j.2': 3}, prefixes=j)
+d_j = DefDict({'j.0': 1, 'j.1': 2,'j.2': 3}, prefixes='j')
 d_j.j() = {'0': 1, '1': 2,'2': 3}
 # or you can specify a sub set of them
 d_j.j([1,2]) = {'1': 2,'2': 3}
@@ -93,7 +93,7 @@ d_j.j(1) = {'1': 2}
 ```
 
 ```python
-d_ID = DefDict({'ID.11': 1, 'ID.12': 2,'ID.13': 3}, prefixes=[ID]) # you can hand over list of prefixes
+d_ID = DefDict({'ID.11': 1, 'ID.12': 2,'ID.13': 3}, prefixes=['ID']) # you can hand over list of prefixes
 d_ID.ID() = {'11': 1, '12': 2,'13': 3}
 # or you can specify a sub set of them
 d_ID.ID([11,12]) = {'11': 2,'12': 3}
@@ -114,7 +114,7 @@ But this is more useful when DefDict is nested
 You can nest DefDict, but you can easily get or set the values using prefixing and suffixing:
 ```python
 DEF = {'pos': 1, 'vel':2, 'acc':3}
-d_j = DefDict({'j.0': DefDict(DEF), 'j.1': DefDict(DEF),'j.2': DefDict(DEF)}, prefixes=j, suffixes=DEF) # DEF is dict and only keys are used
+d_j = DefDict({'j.0': DefDict(DEF), 'j.1': DefDict(DEF),'j.2': DefDict(DEF)}, prefixes='j', suffixes=DEF) # DEF is dict and only keys are used
 print(d_j)  -> {'j.0': {'pos': 1, 'vel':2, 'acc':3}, 'j.1': {'pos': 1, 'vel':2, 'acc':3},'j.2': {'pos': 1, 'vel':2, 'acc':3}}
 ```
 This would be very informative, but very difficult to deal with. But using suffixing:
