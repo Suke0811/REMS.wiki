@@ -83,7 +83,7 @@ print(d_j)  -> {'j.0': 1, 'j.1': 2,'j.2': 3}       # joint 0, 1, 2
 # or 
 print(d_ID) -> {'ID.11': 1, 'ID.12': 2,'ID.13': 3}    # Motor ID 11, 12,  13
 ```
-But this is difficult to use because you always need to create a key. This is why DefDict has prefixing:
+But this is difficult to use programmatically because you always need to create a key. This is why DefDict has prefixing:
 ```python
 d_j = DefDict({'j.0': 1, 'j.1': 2,'j.2': 3}, prefixes='j')
 d_j.j() = {'0': 1, '1': 2,'2': 3}
