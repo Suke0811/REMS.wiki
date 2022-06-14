@@ -1,3 +1,5 @@
+Thanks @Yuki
+
 Scenario:
 
 multiple USB devices plugged via hub to a host (Linux OS based),
