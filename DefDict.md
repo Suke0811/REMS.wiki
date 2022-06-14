@@ -49,11 +49,14 @@ d.get(['x','y'])     -> {'x': 1, 'y':2}
 d.get({'x':0,'y':0}) -> {'x': 1, 'y':2}  # ignore values in the original dictionary
 ```
 
-You can filter and get: note, filter returns deepcopy of DefDict
+You can filter and get: 
 ```python
 d.filter(['x','y']).list()    -> [1,2]
 d.filte(['x','y']).ndarray() -> ndarray([1,2]) 
 # or any operations you can do with DefDict
+# You can set values and it'll be reflected to the original DefDict
+d.filter('x').set(10) -> {'x': 10}
+print(d) -> {'x': 10, 'y':2, 'z':3}
 ```
 
 Other dict methods are implemented
