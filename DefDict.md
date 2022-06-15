@@ -7,6 +7,15 @@ Key differences are:
 * Convert compatible definitions to its own definitions
 * Object-oriented structure and native nested DefDict handling
 
+# Create a new DefDict
+```python
+# x,y,z and they are float
+pos = DefDict(dict(x=float,y=float,z=float))
+# rotation
+rot = DefDict(dict(qx=float,qy=float,qz=float, qw=float))
+# x,y,z and rotation
+pos_rot = DefDict((dict(x=float,y=float,z=float),dict(qx=float,qy=float,qz=float, qw=float))) # Tuple of two dicts
+```
 
 # Set values
 ```python
