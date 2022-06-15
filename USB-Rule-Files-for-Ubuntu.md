@@ -110,6 +110,9 @@ looking at parent device '/devices/pci0000:00/0000:00:14.0/usb2/2-3/2-3.2':
 So, what you need to do eventually is:
 
 1. get KERNELS info for your hardware setup.
+```bash
+udevadm info -a -n /dev/ttyUSB0 | grep '{serial}'
+```
 2. Update the rule file like:
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU6FBYET", SYMLINK+="ft_sensor1"
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU684C7U", SYMLINK+="ft_sensor2"
