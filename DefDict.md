@@ -10,13 +10,14 @@ Key differences are:
 # Create a new DefDict
 ```python
 # x,y,z and they are float
+# this will enforce all values are float. Simply float(value) will be called at this moment.
 pos = DefDict(dict(x=float,y=float,z=float))
+
 # rotation
 rot = DefDict(dict(qx=float,qy=float,qz=float, qw=float))
 # x,y,z and rotation
-pos_rot = DefDict((
-                  dict(x=float,y=float,z=float),
-                  dict(qx=float,qy=float,qz=float, qw=float))) # Tuple of two dicts
+pos_rot = DefDict((dict(x=float,y=float,z=float),
+                   dict(qx=float,qy=float,qz=float, qw=float))) # Tuple of two dicts
 ```
 
 # Set values
@@ -37,7 +38,8 @@ d['x'] = 1
 
 # Get values:
 ```python
-d = DefDict(dict(x=float,y=float,z=float))  # this will enforce all values are float. Simply float(value) will be called at this moment.
+d = DefDict(dict(x=float,y=float,z=float))  
+
 d.set({'x': 1, 'y':2, 'z':3})
 
 d.get() -> {'x': 1, 'y':2, 'z':3}
