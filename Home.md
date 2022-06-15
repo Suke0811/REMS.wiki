@@ -12,4 +12,46 @@ Each robot has drive(input), sense(), and observe_state() functions and they are
 Each robot can have associated output systems, and the default is to save all timestamps, inputs, states, and outputs to a file. 
 You can reproduce the robot behaviors by using this file as a file input, which is useful if you have recorded the motions of a joystick-controlled robot. 
 
-## Robot Definitions
+Run Code
+```python
+
+s = Sim()    # Create instance of Robot testing system
+
+# Create an instance of the input system.
+# You can only have one type of input per test
+
+i = KeyboardInput()                                        # use keyboard inputs
+i = JoystickInput()                                        # use joystick
+i = FileInput('trajectory/r2k/ref_robot.csv', loop=False)  # use trajectory in a file
+
+s.set_input(i)  # specify inputs to use
+
+# Create instances of robots and corresponding output methods.
+# each robot can have multiple output system
+
+# Robot definition + implementation + arguments
+hardware = bind_robot(Manipulator, Dynamixel, '/dev/ttyUSB0')
+
+# specify an output file 
+hardware_csv = FileOutput('outputs.csv')      # save to test.csv at the same dir as the
+
+
+
+# add robots to system
+s.add_robot(hardware, (hardware_csv,))
+
+
+# add 10 of the same robot in simulation (using same inputs, and default file outputs)
+N = 10
+for n in range(N):
+    s.add_robot(bind_robot(Manipulator, Simulation))
+
+# add process, for example, a planner
+s.add_process(some_process)
+
+# run the robots
+s.run(SimConfig(max_duration=100, dt=0.02, realtime=True, start_time=0, run_speed=1))  
+# run 100sec, with 0.02s timestep at realtime and initial time is 0. runspeed change the speed to like 2x or 0.5x or so. too fast or too slow would not work well
+```
+
+
