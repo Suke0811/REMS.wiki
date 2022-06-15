@@ -106,27 +106,34 @@ looking at parent device '/devices/pci0000:00/0000:00:14.0/usb2/2-3/2-3.2':
     ATTRS{product}=="u-blox GNSS receiver"
 
 [...]
+```
 
 So, what you need to do eventually is:
 
 1. get KERNELS info for your hardware setup.
+
 ```bash
 udevadm info -a -n /dev/ttyUSB0 | grep '{serial}'
 ```
+
 2. Update the rule file like:
-``bash
+
+```bash
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU6FBYET", SYMLINK+="ft_sensor1"
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU684C7U", SYMLINK+="ft_sensor2"
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU5KEDBG", SYMLINK+="ft_sensor3"
 KERNEL=="ttyUSB*", ATTRS{serial}=="BFT-SP-R1", SYMLINK+="ft_sensor4"
 ```
+
 3. see if the rule is updated by running: Then, _reconnect sensors and connect them again to PC._
+
 ```bash
 sudo udevadm control --reload-rules. 
 ```
+
 4. Now, if everything went correctly you can connect your device and type in your terminal:
-
+```bash
 ls /dev/ft_sensor3
-
+```
 to see if you successfully created a symlink. Since it’s a symbolic link you will be able to access both /dev/ttyUSB4 and /dev/ft_sensor4 but they will point to the same device.
 
