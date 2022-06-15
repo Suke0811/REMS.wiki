@@ -14,7 +14,9 @@ pos = DefDict(dict(x=float,y=float,z=float))
 # rotation
 rot = DefDict(dict(qx=float,qy=float,qz=float, qw=float))
 # x,y,z and rotation
-pos_rot = DefDict((dict(x=float,y=float,z=float),dict(qx=float,qy=float,qz=float, qw=float))) # Tuple of two dicts
+pos_rot = DefDict((
+                  dict(x=float,y=float,z=float),
+                  dict(qx=float,qy=float,qz=float, qw=float))) # Tuple of two dicts
 ```
 
 # Set values
