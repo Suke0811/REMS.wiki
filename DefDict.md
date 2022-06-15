@@ -81,6 +81,13 @@ d.pop()         # re-initialize given key
 d.popitem()     # re-initialize given key
 ```
 
+DefDict has shallow and deep copy options:
+```python
+# shallow copy
+d_shallow = d.copy()  # the same as dict.copy() behavior
+# deep copy
+d_deep = d.clone()    # not in dict
+```
 # Print
 You can see the contents by simply doing
 ```python
