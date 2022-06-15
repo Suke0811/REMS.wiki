@@ -114,56 +114,19 @@ So, what you need to do eventually is:
 udevadm info -a -n /dev/ttyUSB0 | grep '{serial}'
 ```
 2. Update the rule file like:
+``bash
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU6FBYET", SYMLINK+="ft_sensor1"
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU684C7U", SYMLINK+="ft_sensor2"
 KERNEL=="ttyUSB*", ATTRS{serial}=="AU5KEDBG", SYMLINK+="ft_sensor3"
 KERNEL=="ttyUSB*", ATTRS{serial}=="BFT-SP-R1", SYMLINK+="ft_sensor4"
-
-3. see if the rule is updated by running: sudo udevadm control --reload-rules. Then, reconnect sensors and connect them again to PC.
-
+```
+3. see if the rule is updated by running: Then, _reconnect sensors and connect them again to PC._
+```bash
+sudo udevadm control --reload-rules. 
+```
 4. Now, if everything went correctly you can connect your device and type in your terminal:
 
 ls /dev/ft_sensor3
 
 to see if you successfully created a symlink. Since it’s a symbolic link you will be able to access both /dev/ttyUSB4 and /dev/ft_sensor4 but they will point to the same device.
 
-
-5. Create a new roslaunch file which is located at 
-bota_device_driver/launch
-
-example file would be:
-
-<?xml version="1.0"?>
-<launch>
-  <arg name="standalone"                default="true" />
-  <!-- setting sampling rate to 0.0 means that the sampling rate is derived from the FT filter configuration of the device -->
-  <arg name="time_step"                 default="0.01"/> 
-  <arg name="num_spinners"              default="1" />
-
-
-  <node name="rokubimini" pkg="bota_device_driver" type="bota_device_driver_node"  output="screen" required="true">
-    <param name="standalone"                                type="bool"     value="$(arg standalone)"/>
-    <param name="num_spinners"                              type="int"      value="$(arg num_spinners)"/>
-    <param name="time_step"                                 type="double"   value="$(arg time_step)"/>
-
-  <!-- sensor 1 -->
-    <param name="ft_sensor0/setup/name"                        type="string"   value="ft_sensor0"/>
-    <param name="ft_sensor0/setup/product_code"                        type="int"   value="1"/>
-    <rosparam ns="ft_sensor0" command="load" file="$(find bota_device_driver)/config/rokubimini_sensor.yaml" />
-    <param name="ft_sensor0/setup/port"                        type="string"   value="/dev/ttyUSB0"/>
-    <param name="ft_sensor0/setup/baud_rate"                        type="int"   value="460800"/>
-    
-      <!-- sensor 2 -->
-    <param name="ft_sensor1/setup/name"                        type="string"   value="ft_sensor1"/>
-    <param name="ft_sensor1/setup/product_code"                        type="int"   value="1"/>
-    <rosparam ns="ft_sensor1" command="load" file="$(find bota_device_driver)/config/rokubimini_sensor.yaml" />
-    <param name="ft_sensor1/setup/port"                        type="string"   value="/dev/ttyUSB1"/>
-    <param name="ft_sensor1/setup/baud_rate"                        type="int"   value="460800"/>   
-    
-    
-  </node>
-</launch>
-
-6. Then, you can get the value from the rostopics such as:
-/rokubimini/ft_sensor1/ft_sensor_readings/wrench
-/rokubimini/ft_sensor_shoulder/ft_sensor_readings/wrench
