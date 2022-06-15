@@ -119,10 +119,10 @@ udevadm info -a -n /dev/ttyUSB0 | grep '{serial}'
 2. Update the rule file like:
 
 ```bash
-KERNEL=="ttyUSB*", ATTRS{serial}=="AU6FBYET", SYMLINK+="ft_sensor1"
-KERNEL=="ttyUSB*", ATTRS{serial}=="AU684C7U", SYMLINK+="ft_sensor2"
-KERNEL=="ttyUSB*", ATTRS{serial}=="AU5KEDBG", SYMLINK+="ft_sensor3"
-KERNEL=="ttyUSB*", ATTRS{serial}=="BFT-SP-R1", SYMLINK+="ft_sensor4"
+KERNEL=="ttyUSB*", ATTRS{serial}=="AU6FBYET", SYMLINK+="ft_sensor1" MODE="0666"
+KERNEL=="ttyUSB*", ATTRS{serial}=="AU684C7U", SYMLINK+="ft_sensor2" MODE="0666"
+KERNEL=="ttyUSB*", ATTRS{serial}=="AU5KEDBG", SYMLINK+="ft_sensor3" MODE="0666"
+KERNEL=="ttyUSB*", ATTRS{serial}=="BFT-SP-R1", SYMLINK+="ft_sensor4" MODE="0666"
 ```
 
 3. see if the rule is updated by running: Then, _reconnect sensors and connect them again to PC._
@@ -137,3 +137,9 @@ ls /dev/ft_sensor3
 ```
 to see if you successfully created a symlink. Since it’s a symbolic link you will be able to access both /dev/ttyUSB4 and /dev/ft_sensor4 but they will point to the same device.
 
+5. If you try to access the USB from python and if you get an error that says 'permission denied' then add 
+```bash
+MODE="0666"
+```
+to the line of USB, you want to provide access always rule file.
+This make the permission to rw-rw-rw, but default is rw-rw-r
