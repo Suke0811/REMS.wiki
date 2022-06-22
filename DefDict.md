@@ -156,3 +156,32 @@ d_j.j().pos().set([4,5,6]) -> {'0': 4, '1': 5,'2': 6}
 print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
 ```
 
+# Math Operation
+DefDict is to support basic math operations for convenience, unlike dictionaries. Still, complex math should be done through such as numpy for efficiency. 
+You can check 
+
+```python
+pos = DefDict(dict(x=0,y=0,z=0))
+another_pos = pos.clone().set([1,1,1])
+pos + another_pos -> {'x': 1, 'y': 1,'z': 1}
+```
+or
+```python
+pos + [1,1,1] -> {'x': 1, 'y': 1,'z': 1}
+```
+or
+```python
+pos + 1 -> {'x': 1, 'y': 1,'z': 1}
+```
+
+```python
+pos = DefDict(dict(x=1,y=2,z=3))
+pos_rot = DefDict((dict(x=1,y=2,z=3),
+                   dict(qx=0,qy=0,qz=0, qw=1))) # Tuple of two dicts
+pos_rot += pos -> {'x': 2, 'y': 4,'z': 6, 'qx': 0,'qy': 0,'qz': 0, 'qw': 1}
+pos += pos_rot -> {'x': 2, 'y': 4,'z': 6}
+```
+You can of course use other DefDict methods in combination
+```python
+pos_rot.filter(pos) + 1 -> {'x': 2, 'y': 3,'z': 4, 'qx': 0,'qy': 0,'qz': 0, 'qw': 1}
+```
