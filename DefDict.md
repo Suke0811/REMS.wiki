@@ -158,7 +158,7 @@ print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5
 
 # Math Operation
 DefDict is to support basic math operations for convenience, unlike dictionaries. Still, complex math should be done through such as numpy for efficiency. 
-You can check 
+You can check [#79](https://github.com/Suke0811/AbstractedRobot/issues/79) for the latest available math operations for DefDict
 
 ```python
 pos = DefDict(dict(x=0,y=0,z=0))
