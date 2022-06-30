@@ -68,8 +68,8 @@ d.filter(['x','y']).list()    -> [1,2]
 d.filte(['x','y']).ndarray() -> ndarray([1,2]) 
 # or any operations you can do with DefDict
 # You can set values and it'll be reflected to the original DefDict
-d.filter('x').set(10) -> {'x': 10}
-print(d) -> {'x': 10, 'y':2, 'z':3}
+d.filter('z').set(10) -> {'z': 10}
+print(d) -> {'x': 1, 'y':2, 'z':10}
 ```
 
 Other dict methods are implemented
