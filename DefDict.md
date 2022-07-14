@@ -41,8 +41,7 @@ d['x'] = 1
 d = DefDict(dict(x=float,y=float,z=float))  
 
 d.set({'x': 1, 'y':2, 'z':3})
-
-d.get() -> {'x': 1, 'y':2, 'z':3}
+d.dict() -> {'x': 1, 'y':2, 'z':3}
 d.data() -> {'x': 1, 'y':2, 'z':3}
 d.list() -> [1,2,3]
 d.ndarray()  -> ndarray([1,2,3])
@@ -51,6 +50,7 @@ d.ndsquare   -> # return square matrix if possible
 d.ndarray((1,3))  -> # reshaped ndarray
 
 # You can do like normal dict
+d.get('x') -> 1
 d['x'] -> 1
 
 # For keys
@@ -155,6 +155,18 @@ Of course, you can set values in the same way and original structure also get up
 d_j.j().pos().set([4,5,6]) -> {'0': 4, '1': 5,'2': 6}
 print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
 ```
+
+## 2D array to Nested DefDict
+You can set nested DefDict values at a time as follows:
+```python
+array_2d = [[11,12,13], [4,5,6]]
+array_2d = [{'pos': 11, 'vel':12, 'acc':13}, {'pos': 4, 'vel':5, 'acc':6}]
+array_2d = [np.array([11,12,13]), np.array([4,5,6])]
+array_2d = np.array([[11,12,13],[4,5,6]])
+d_j.set(array_2d)   ->  {'j.0': {'pos': 11, 'vel':12, 'acc':13}, 'j.1': {'pos': 4, 'vel':5, 'acc':6},'j.2': {'pos': 1, 'vel':2, 'acc':3}}
+```
+As long as both the top level and the sub-level are compatible with DefDict, any combinations should work. 
+Top level DefDict calls the sub-level DefDict.set() internally.
 
 # Math Operation
 DefDict is to support basic math operations for convenience, unlike dictionaries. Still, complex math should be done through such as numpy for efficiency. 
