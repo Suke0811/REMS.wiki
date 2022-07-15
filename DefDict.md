@@ -172,6 +172,8 @@ Top level DefDict calls the sub-level DefDict.set() internally.
 DefDict is to support basic math operations for convenience, unlike dictionaries. Still, complex math should be done through such as numpy for efficiency. 
 You can check [#79](https://github.com/Suke0811/AbstractedRobot/issues/79) for the latest available math operations for DefDict
 
+**Not available for nested DefDict yet.**
+
 ```python
 pos = DefDict(dict(x=0,y=0,z=0))
 another_pos = pos.clone().set([1,1,1])
