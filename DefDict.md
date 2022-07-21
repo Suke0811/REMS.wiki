@@ -150,7 +150,7 @@ d_j.j(0)       -> {'j.0': {'pos': 1, 'vel':2, 'acc':3}}
 d_j.j().vel().list() -> [2,2,2]
 ```
 
-Of course, you can set values in the same way and original structure also get updated:
+Of course, you can set values in the same way and the original structure also gets updated:
 ```python
 d_j.j().pos().set([4,5,6]) -> {'0': 4, '1': 5,'2': 6}
 print(d_j)             -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
@@ -198,4 +198,22 @@ pos += pos_rot -> {'x': 2, 'y': 4,'z': 6}
 You can of course use other DefDict methods in combination
 ```python
 pos_rot.filter(pos) + 1 -> {'x': 2, 'y': 3,'z': 4, 'qx': 0,'qy': 0,'qz': 0, 'qw': 1}
+```
+
+# Iterator
+```python
+print(d_j)  -> {'j.0': {'pos': 4, 'vel':2, 'acc':3}, 'j.1': {'pos': 5, 'vel':2, 'acc':3},'j.2': {'pos': 6, 'vel':2, 'acc':3}}
+for val in d_j: # or for val in d_j.value()
+    print(val)
+>> {'pos': 4, 'vel':2, 'acc':3}
+>> {'pos': 5, 'vel':2, 'acc':3}
+>> {'pos': 6, 'vel':2, 'acc':3}
+```
+You can use prefix/sufix 
+```python
+for val in d_j.pos():
+    print(val)
+>> 4
+>> 5
+>> 6
 ```
