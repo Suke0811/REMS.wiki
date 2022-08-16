@@ -1,9 +1,8 @@
 # Use python external controller for Webots in Pycharm Setups 
-[Official Instruction](https://cyberbotics.com/doc/guide/using-your-ide)
 
-Navigate to Pycharm Section in Official Instruction
+Navigate to Pycharm Section in [Official Instruction](https://cyberbotics.com/doc/guide/using-your-ide)
 
-You need to (follow instruction): 
+You need to (follow that section): 
 
 1. _Add Content Root_ under Project -> Project Structure
 
