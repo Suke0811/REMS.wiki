@@ -46,7 +46,6 @@ d.data() -> {'x': 1, 'y':2, 'z':3}
 d.list() -> [1,2,3]
 d.ndarray()  -> ndarray([1,2,3])
 d.ndtall()  -> ndarray([[1],[2],[3]]) #tall vector
-d.ndsquare   -> # return square matrix if possible
 d.ndarray((1,3))  -> # reshaped ndarray
 
 # You can do like normal dict
